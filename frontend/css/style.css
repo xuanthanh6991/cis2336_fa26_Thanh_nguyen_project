@@ -259,6 +259,28 @@ form .button {
     font-weight: bold;
 }
 
+/* ---------- Confirmation and declined pages (made by the server) ---------- */
+.result-box {
+    max-width: 500px;
+    margin: 20px 0;
+    padding: 10px 20px;
+    border: 1px solid #ccc;
+    border-left: 6px solid #1b7a2f;
+    border-radius: 6px;
+}
+
+.result-box.declined {
+    border-left-color: #b00020;
+}
+
+.result-box p {
+    margin: 8px 0;
+}
+
+.page-buttons a {
+    margin: 5px 10px 5px 0;
+}
+
 /* ---------- Footer ---------- */
 footer {
     padding: 5px 20px;
