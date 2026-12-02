@@ -300,7 +300,7 @@ This is a class project, so it is not open for outside contributions. Teammates 
 2. Commit with a clear message that says what changed
 3. Push the branch and open a pull request
 
-Please keep the same folder structure (routes, controllers, middleware, models, views) and add a comment at the top of every new file that says what it does.
+Please keep the same folder structure (routes, controllers, middleware, models, views).
 
 ## Credits
 

@@ -1,11 +1,3 @@
-// layout.js
-// Helper functions for the pages the server builds
-// (booking confirmation, booking declined, page not found).
-// makePage() puts the same header, menu and footer around the content
-// so these pages look like the rest of the website.
-
-// change special characters so text typed by a user shows up as plain text
-// and can not be run as HTML code on the page
 function escapeHtml(text) {
     return String(text)
         .replace(/&/g, '&amp;')
@@ -15,10 +7,6 @@ function escapeHtml(text) {
         .replace(/'/g, '&#39;');
 }
 
-// build a full HTML page
-// title   - shown in the browser tab
-// content - the HTML that goes inside <main>
-// The links start with "/" so they work from any page address.
 function makePage(title, content) {
     return `<!DOCTYPE html>
 <html lang="en">

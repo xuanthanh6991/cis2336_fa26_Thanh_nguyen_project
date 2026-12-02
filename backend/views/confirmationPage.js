@@ -1,11 +1,7 @@
-// confirmationPage.js
-// Builds the page the user sees after the booking is saved.
-
 const layout = require('./layout');
 
-// booking - the saved booking (id, name, email, room, date, start, end, people)
 function confirmationPage(booking) {
-    const safe = layout.escapeHtml; // short name, used for every value the user typed
+    const safe = layout.escapeHtml;
 
     const content = `
         <h1>Booking Confirmed</h1>

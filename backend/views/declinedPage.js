@@ -1,10 +1,5 @@
-// declinedPage.js
-// Builds the page the user sees when the booking can not be made,
-// for example the room is closed, too small, or already booked at that time.
-
 const layout = require('./layout');
 
-// reason - the message that tells the user what went wrong
 function declinedPage(reason) {
     const content = `
         <h1>Booking Declined</h1>
