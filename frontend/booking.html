@@ -33,7 +33,8 @@
         <h1>Book a Room</h1>
         <p>Fill out the form to request a room. All fields are required.</p>
 
-        <form id="booking-form">
+        <!-- the form is sent to the server (backend/routes/bookingRoutes.js) -->
+        <form id="booking-form" action="/booking" method="POST">
             <label for="name">Full Name</label>
             <input type="text" id="name" name="name" minlength="2" autocomplete="name" required>
 

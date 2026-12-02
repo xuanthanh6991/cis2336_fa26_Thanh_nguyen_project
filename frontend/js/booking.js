@@ -1,11 +1,10 @@
-
-const rooms = {
-    "Ballroom": true,
-    "Theater": true,
-    "Meeting Room A": true,
-    "Meeting Room B": false,
-    "Group Study Room": false
-};
+// booking.js
+// Front-end code for the booking form.
+// 1. When the user picks a room or a date, ask the server if the room is available
+//    (GET /rooms/:name) and show the answer under the room list.
+// 2. Before the form is sent, check the date and times. If something is wrong,
+//    show a message and stop. If it looks good, the form goes to the server (POST /booking).
+//    The server checks everything again and shows the confirmation or declined page.
 
 const form = document.getElementById("booking-form");
 const room = document.getElementById("room");
@@ -15,39 +14,62 @@ const end = document.getElementById("end");
 const roomStatus = document.getElementById("room-status");
 const message = document.getElementById("message");
 
-function isRoomAvailable(roomName) {
-    return rooms[roomName] === true;
-}
+// true when the server says the room picked can be booked
+let roomIsAvailable = true;
 
-room.addEventListener("change", function () {
+// ask the server if the room is available and show the answer
+function checkRoom() {
     if (room.value === "") {
         roomStatus.textContent = "";
-    } else if (isRoomAvailable(room.value)) {
-        roomStatus.textContent = room.value + " is available.";
-        roomStatus.className = "success";
-    } else {
-        roomStatus.textContent = room.value + " is not available. Please choose another room.";
-        roomStatus.className = "error";
+        roomIsAvailable = true;
+        return;
     }
-});
 
+    let url = "/rooms/" + encodeURIComponent(room.value);
+    if (date.value !== "") {
+        url = url + "?date=" + encodeURIComponent(date.value);
+    }
+
+    fetch(url)
+        .then(function (response) {
+            return response.json();
+        })
+        .then(function (data) {
+            roomIsAvailable = data.available;
+            roomStatus.textContent = data.message;
+            if (data.available) {
+                roomStatus.className = "success";
+            } else {
+                roomStatus.className = "error";
+            }
+        })
+        .catch(function () {
+            // the server is not running (for example the page was opened as a file)
+            roomIsAvailable = true;
+            roomStatus.textContent = "Could not check the room right now. Make sure the server is running.";
+            roomStatus.className = "error";
+        });
+}
+
+room.addEventListener("change", checkRoom);
+date.addEventListener("change", checkRoom);
 
 form.addEventListener("submit", function (event) {
-    event.preventDefault();
-
-    const today = new Date().toLocaleDateString("en-CA");
+    const today = new Date().toLocaleDateString("en-CA"); // YYYY-MM-DD
     message.className = "error";
 
     if (date.value < today) {
+        event.preventDefault(); // stop the form from being sent
         message.textContent = "Please choose today or a future date.";
     } else if (end.value <= start.value) {
+        event.preventDefault();
         message.textContent = "The end time must be after the start time.";
-    } else if (!isRoomAvailable(room.value)) {
+    } else if (!roomIsAvailable) {
+        event.preventDefault();
         message.textContent = "Sorry, " + room.value + " is not available. Please choose another room.";
     } else {
-        message.textContent = "Thank you! Your request for " + room.value + " on " + date.value + " was submitted.";
+        // everything looks good, let the form go to the server
+        message.textContent = "Sending your request...";
         message.className = "success";
-        form.reset();
-        roomStatus.textContent = "";
     }
 });
