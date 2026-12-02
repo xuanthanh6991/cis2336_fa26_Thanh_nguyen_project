@@ -2,3 +2,6 @@ node_modules/
 package-lock.json
 
 .DS_Store
+
+# bookings made while testing (the server creates this file)
+backend/data/bookings.json
