@@ -1,0 +1,7 @@
+[
+    { "name": "Ballroom", "capacity": 400, "available": true },
+    { "name": "Theater", "capacity": 100, "available": true },
+    { "name": "Meeting Room A", "capacity": 20, "available": true },
+    { "name": "Meeting Room B", "capacity": 20, "available": false },
+    { "name": "Group Study Room", "capacity": 8, "available": false }
+]
